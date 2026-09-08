@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expediente Confidencial — Finance Impostor</title>
+<style>
+  :root{
+    --paper:#EFE7D6;
+    --paper-dark:#E4D9C2;
+    --ink:#1C2430;
+    --ink-soft:#3A4252;
+    --stamp:#9A2F22;
+    --seal:#B5852A;
+    --line: rgba(28,36,48,0.18);
+    --card-shadow: 0 18px 40px rgba(28,36,48,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.5), transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 60px;
+  }
+  .mono{ font-family: 'Courier New', Courier, monospace; letter-spacing:0.02em; }
+  .app{ width:100%; max-width:520px; }
+
+  header.masthead{
+    border-bottom: 3px double var(--ink);
+    padding-bottom:10px;
+    margin-bottom:22px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+  }
+  header.masthead h1{
+    font-size:1.5rem;
+    margin:0;
+    font-weight:700;
+  }
+  header.masthead span{
+    font-family:'Courier New', monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+  }
+
+  .panel{
+    background: var(--paper-dark);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:26px 24px;
+    box-shadow: var(--card-shadow);
+    position:relative;
+  }
+  .panel::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(28,36,48,0.15);
+    pointer-events:none;
+  }
+
+  h2{ font-size:1.1rem; margin:0 0 14px; }
+  p{ line-height:1.55; margin:0 0 12px; }
+  label{ display:block; font-family:'Courier New',monospace; font-size:0.78rem; color:var(--ink-soft); margin-bottom:6px; }
+  input[type=text], input[type=number]{
+    width:100%; padding:10px 12px; margin-bottom:16px;
+    border:1px solid var(--ink-soft); background:var(--paper);
+    font-family:Georgia,serif; font-size:1rem; border-radius:1px;
+  }
+  .row{ display:flex; gap:10px; }
+  .row > div{ flex:1; }
+
+  button{
+    font-family:'Courier New', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.03em;
+    padding:12px 18px;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    border-radius:1px;
+    cursor:pointer;
+    transition:transform .12s ease, background .2s ease;
+  }
+  button:hover{ background:var(--ink-soft); }
+  button:active{ transform: scale(0.97); }
+  button.secondary{
+    background:transparent; color:var(--ink); border:1px solid var(--ink);
+  }
+  button.stamp{ background:var(--stamp); color:#F6ECE2; }
+  button.stamp:hover{ background:#7f271c; }
+  button:disabled{ opacity:.4; cursor:not-allowed; }
+  .btnbar{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+
+  .roundlist{ display:flex; flex-direction:column; gap:10px; margin-bottom:6px; }
+  .roundcard{
+    border:1px solid var(--line); padding:14px 16px; background:var(--paper);
+    display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+  }
+  .roundcard:hover{ border-color:var(--ink); }
+  .roundcard .meta{ font-family:'Courier New',monospace; font-size:0.72rem; color:var(--ink-soft); }
+  .roundcard.done{ opacity:0.45; }
+  .tag{
+    display:inline-block; font-family:'Courier New',monospace; font-size:0.68rem;
+    padding:2px 7px; border:1px solid var(--ink-soft); border-radius:10px; margin-right:6px;
+  }
+
+  .passcard{
+    text-align:center; padding:50px 20px;
+  }
+  .passcard .name{ font-size:1.6rem; margin:14px 0 22px; }
+  .seal{
+    width:64px; height:64px; margin:0 auto 10px; border:3px solid var(--seal);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:var(--seal); font-family:'Courier New',monospace; font-size:0.6rem; font-weight:bold;
+    transform:rotate(-8deg); letter-spacing:0.05em;
+  }
+
+  .rolecard{
+    border:2px solid var(--ink); padding:22px; background:var(--paper); position:relative;
+  }
+  .rolecard .stampmark{
+    position:absolute; top:14px; right:14px; color:var(--stamp);
+    border:2px solid var(--stamp); padding:2px 8px; font-family:'Courier New',monospace;
+    font-size:0.68rem; transform:rotate(6deg); border-radius:3px;
+  }
+  .rolecard h3{ margin:0 0 4px; font-size:1.3rem; }
+  .rolecard .sub{ font-family:'Courier New',monospace; font-size:0.72rem; color:var(--ink-soft); margin-bottom:14px; }
+  .cluelist{ margin:10px 0 0; padding-left:18px; }
+  .cluelist li{ margin-bottom:6px; }
+  .rule{
+    margin-top:16px; padding-top:12px; border-top:1px dashed var(--line);
+    font-family:'Courier New',monospace; font-size:0.75rem; color:var(--stamp);
+  }
+
+  .timerwrap{ text-align:center; padding:30px 0 10px; }
+  .timer{ font-family:'Courier New',monospace; font-size:3.2rem; margin:6px 0 18px; }
+
+  .votegrid{ display:flex; flex-direction:column; gap:8px; margin:14px 0 4px; }
+  .votebtn{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--paper); border:1px solid var(--ink-soft); padding:10px 14px;
+    font-family:Georgia,serif; color:var(--ink); text-align:left;
+  }
+  .votebtn strong{ font-family:'Courier New',monospace; }
+
+  .revealbox{ border-left:4px solid var(--stamp); padding:6px 0 6px 14px; margin:14px 0; }
+  .revealbox h4{ margin:0 0 4px; font-size:0.95rem; }
+  ul.tight{ margin:6px 0 0; padding-left:18px; }
+  ul.tight li{ margin-bottom:5px; }
+
+  footer{ text-align:center; margin-top:20px; font-family:'Courier New',monospace; font-size:0.68rem; color:var(--ink-soft); }
+  .hidden{ display:none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <h1>Expediente&nbsp;Confidencial</h1>
+    <span>FINANCE&nbsp;IMPOSTOR&nbsp;·&nbsp;v1</span>
+  </header>
+
+  <div class="panel" id="stage"></div>
+
+  <footer>Pasen un solo dispositivo entre jugadores · Nadie más mira la pantalla al revelar un rol</footer>
+</div>
+
+<script>
+/* ---------------------------------------------------------
+   DATOS DEL JUEGO — 6 rondas, dificultad ascendente,
+   mezclando short-term y long-term finance
+--------------------------------------------------------- */
+const ROUNDS = [
+  {
+    id:1,
+    categoria:"Short-term finance",
+    dificultad:"Fácil",
+    main:"Overdraft",
+    mainInfo:"En español: sobregiro. Es como si el banco te dejara sacar más plata de la que tienes en la cuenta, hasta un tope aprobado. No pides el dinero cada vez: el cupo ya está ahí, listo para usarse cuando lo necesites.",
+    caso:"Una panadería paga la nómina el día 30, pero el pago grande de un cliente le entra el día 3. Le faltan $2 millones por 3 días. En vez de pedir un crédito nuevo, simplemente gira ese dinero de más desde su cuenta y lo devuelve apenas le pague el cliente.",
+    mainClues:[
+      "No necesitas firmar nada nuevo cada vez que lo usas: el cupo ya está aprobado de antes.",
+      "Es de lo más caro para financiarse por poco tiempo.",
+      "Normalmente se paga solo, con la primera plata que entra a la cuenta.",
+      "No es un solo desembolso grande: puedes usarlo y devolverlo varias veces."
+    ],
+    impostorType:"categoria",
+    distinguishing:"Lo automático y repetible (como un cupo que ya está listo) frente a algo que hay que tramitar y desembolsar una sola vez.",
+    debrief:"El sobregiro (overdraft) es un cupo que el banco ya te aprobó de antemano sobre tu cuenta corriente: lo usas y lo devuelves cuantas veces haga falta, sin pedir un crédito nuevo cada vez. Un préstamo a corto plazo, en cambio, es una sola entrega de dinero con un pagaré firmado y una fecha fija de pago."
+  },
+  {
+    id:2,
+    categoria:"Short-term finance",
+    dificultad:"Fácil-media",
+    main:"Short-term loan",
+    mainInfo:"Un préstamo bancario normal, pero a menos de un año. El banco te entrega toda la plata de una sola vez y firmas un pagaré (un papel que dice cuánto debes y cuándo lo pagas).",
+    caso:"Una tienda de ropa necesita $15 millones para comprar toda la colección de fin de año de una vez. Pide un préstamo a 6 meses en el banco, firma el pagaré, recibe la plata completa y la va pagando en cuotas mensuales.",
+    mainClues:[
+      "Firmas un papel (pagaré) que le da al banco más facilidad para cobrarte si no pagas.",
+      "Te entregan toda la plata de una sola vez, no en varias veces.",
+      "A veces piden que alguien más firme contigo (codeudor) o una garantía.",
+      "Es para necesidades más grandes que un simple sobregiro."
+    ],
+    impostorType:"pista",
+    impostorHint:"Tu fuente de financiación es con un banco, firmas un contrato formal y ya sabes desde el día uno cuándo tienes que pagar todo.",
+    distinguishing:"Aquí sí hay un solo desembolso grande y un contrato firmado, a diferencia de un cupo que se usa poco a poco.",
+    debrief:"El préstamo a corto plazo te da toda la plata de una vez, con papeles firmados (pagaré) y una fecha de pago clara. Eso lo distingue del sobregiro (que se usa y devuelve varias veces) y del crédito de proveedor (que ni siquiera pasa por un banco)."
+  },
+  {
+    id:3,
+    categoria:"Short-term finance",
+    dificultad:"Media",
+    main:"Overdraft",
+    mainInfo:"En español: sobregiro. Es como si el banco te dejara sacar más plata de la que tienes en la cuenta, hasta un tope aprobado, sin pedirlo cada vez.",
+    caso:"Un restaurante tiene un mes flojo en ventas y le faltan $800 mil para pagarle al proveedor de carnes. Usa el cupo de sobregiro de su cuenta bancaria por unos días, mientras entra la plata de la próxima semana.",
+    mainClues:[
+      "No necesitas firmar nada nuevo cada vez que lo usas.",
+      "Es de lo más caro para financiarse por poco tiempo.",
+      "Se paga solo con la primera plata que entra a la cuenta.",
+      "Te lo da un banco (una entidad financiera vigilada), no una persona ni una empresa cualquiera."
+    ],
+    impostorType:"concepto",
+    impostorConcept:"Trade credit",
+    impostorInfo:"En español: crédito de proveedores. Cuando compras mercancía o materia prima y el proveedor te deja pagarle después (por ejemplo, en 30, 60 o 90 días) en vez de pagarle de contado.",
+    casoImpostor:"Un vivero le compra fertilizante a su distribuidor y este le da 45 días para pagar. El vivero vende las plantas antes de que le toque pagarle al distribuidor.",
+    distinguishing:"¿Quién te presta la plata? En el sobregiro es un banco. En el crédito de proveedores es la misma empresa que te vende la mercancía.",
+    debrief:"Las dos sirven para el día a día del negocio, pero el sobregiro lo da un banco sobre tu cuenta, mientras que el crédito de proveedores nace de la relación comercial: el proveedor mismo te 'presta' al dejarte pagar después, sin que ningún banco esté involucrado."
+  },
+  {
+    id:4,
+    categoria:"Long-term finance",
+    dificultad:"Media-alta",
+    main:"Equity finance",
+    mainInfo:"Conseguir plata vendiendo pedacitos de la empresa (acciones). Quien pone la plata se vuelve socio, no un banco al que le debes.",
+    caso:"Los dueños de una cadena de gimnasios quieren abrir 5 sedes nuevas. En vez de endeudarse, le venden el 20% de la empresa a un inversionista que aporta el capital y ahora es su socio.",
+    mainClues:[
+      "No tienes que pagar una cuota fija de intereses cada mes.",
+      "Los dueños actuales pasan a tener un pedazo más pequeño de la empresa (se diluyen).",
+      "A quien invierte le va bien si la empresa vale más con el tiempo o reparte utilidades, no por una tasa fija.",
+      "A veces se hace vendiendo acciones en la bolsa, pero no siempre."
+    ],
+    impostorType:"concepto",
+    impostorConcept:"Venture capital",
+    impostorInfo:"En español: capital de riesgo. Fondos de inversión que le meten plata a startups muy nuevas y arriesgadas, a cambio de un pedazo de la empresa, apostando a que crezca muchísimo.",
+    casoImpostor:"Una app de delivery que apenas tiene 1 año de operación y aún no genera utilidades recibe una inversión de un fondo especializado, que además le ayuda con contactos y asesoría, a cambio del 15% de las acciones.",
+    distinguishing:"El capital de riesgo es un tipo particular de venta de acciones, hecho específicamente para startups muy jóvenes y arriesgadas. Vender acciones en general (equity finance) puede pasar en cualquier tipo de empresa, no solo startups.",
+    debrief:"Todo capital de riesgo es una forma de vender acciones (equity finance), pero no toda venta de acciones es capital de riesgo: la diferencia está en qué tan arriesgada y joven es la empresa, y en que el capital de riesgo casi siempre viene acompañado de asesoría (los inversionistas se meten a ayudar a crecer el negocio)."
+  },
+  {
+    id:5,
+    categoria:"Long-term finance",
+    dificultad:"Alta",
+    main:"Debt finance",
+    mainInfo:"Pedir plata prestada a un tercero (banco, fondo, tenedores de bonos) que hay que devolver con intereses, sin que esa persona se vuelva dueña de nada de la empresa.",
+    caso:"Una fábrica de muebles pide un crédito bancario a 5 años para construir una nueva planta. Sigue siendo 100% de los mismos dueños; solo le paga cuotas al banco cada mes hasta terminar de pagar.",
+    mainClues:[
+      "Los dueños de la empresa siguen siendo los mismos dueños de siempre.",
+      "Pagar los intereses ayuda a pagar menos impuestos (es deducible).",
+      "Toca pagar la cuota sí o sí, así el negocio esté yendo mal ese mes.",
+      "Puede ser un crédito bancario, o también bonos que la empresa vende a inversionistas."
+    ],
+    impostorType:"concepto-limitado",
+    impostorConcept:"Lease finance",
+    impostorInfo:"En español: arrendamiento financiero (leasing). Un contrato donde usas una máquina, vehículo o equipo pagando una cuota, y al final puedes quedarte con el bien pagando un valor pactado.",
+    casoImpostor:"Una empresa de transporte necesita 3 camiones nuevos. En vez de comprarlos de contado, los toma en leasing: los usa desde el primer día pagando una cuota mensual, y al terminar el contrato puede quedarse con ellos pagando un valor final pequeño.",
+    distinguishing:"El leasing siempre está amarrado a un bien específico (el camión, la máquina) y ese bien es legalmente del banco/arrendador hasta que se ejerce la opción de compra. La deuda normal (debt finance) es plata de uso más libre, sin esa figura.",
+    debrief:"Ninguna de las dos le quita propiedad a los socios de la empresa, pero el leasing financia un bien puntual (y ese bien no es tuyo del todo hasta el final del contrato), mientras que la deuda normal es simplemente plata prestada, sin que un activo específico quede 'de por medio'."
+  },
+  {
+    id:6,
+    categoria:"Mixta (corto vs. largo plazo)",
+    dificultad:"Muy alta",
+    main:"Lease finance",
+    mainInfo:"En español: arrendamiento financiero (leasing). Usas una máquina, vehículo o equipo pagando cuotas periódicas, con la opción de quedarte con el bien al final pagando un valor pactado.",
+    caso:"Una clínica necesita un equipo de rayos X de alta gama que cuesta $300 millones. Lo toma en leasing a 4 años: lo usa desde ya, paga una cuota mensual, y al final puede comprarlo pagando un pequeño porcentaje adicional.",
+    mainClues:[
+      "Siempre está amarrado a la compra o el uso de un bien específico (una máquina, un carro, un equipo).",
+      "El bien puede no ser legalmente tuyo mientras dure el contrato.",
+      "Te permite usar el 100% del valor del activo sin sacar esa plata de la caja de un solo golpe.",
+      "Contablemente se registra de una forma particular, según normas internacionales."
+    ],
+    impostorType:"concepto-limitado",
+    impostorConcept:"Short-term loan",
+    impostorInfo:"Un préstamo bancario normal a menos de un año. El banco te entrega toda la plata de una vez, firmas un pagaré, y puedes usar esa plata para lo que necesites (no está amarrada a comprar algo en particular).",
+    casoImpostor:"Un supermercado pide un préstamo a 8 meses para surtir sus estantes antes de diciembre. Usa la plata libremente: paga proveedores, transporte y publicidad, sin que el banco le exija gastarla en algo puntual.",
+    distinguishing:"La pista clave es 'para qué es la plata y sobre qué bien': el leasing siempre está amarrado a un bien concreto y a una opción de compra; el préstamo a corto plazo es plata de uso libre con un plazo definido menor a un año.",
+    debrief:"Esta pareja es la más engañosa porque mezcla plazos: el leasing puede durar varios años, pero lo que realmente lo distingue no es cuánto dura, sino que está amarrado a un bien específico con opción de compra. El préstamo a corto plazo, en cambio, es dinero de uso libre y siempre dura menos de un año."
+  }
+];
+
+/* ---------------------------------------------------------
+   ESTADO
+--------------------------------------------------------- */
+let state = {
+  players: [],
+  playedRounds: [],
+  currentRound: null,
+  impostorIndex: null,
+  passIndex: 0,
+  votes: {},
+  timerSeconds: 180,
+  timerHandle: null
+};
+
+const stage = document.getElementById('stage');
+
+/* ---------------------------------------------------------
+   PANTALLA 0 — SETUP
+--------------------------------------------------------- */
+function renderSetup(){
+  stage.innerHTML = `
+    <h2>1 · Reunir jugadores</h2>
+    <p>Escribe los nombres de los jugadores (mínimo 3). Un mismo dispositivo se irá pasando de mano en mano.</p>
+    <label>NÚMERO DE JUGADORES (3–8)</label>
+    <input type="number" id="numPlayers" min="3" max="8" value="4">
+    <div id="nameFields"></div>
+    <div class="btnbar">
+      <button class="stamp" onclick="goRoundSelect()">Continuar →</button>
+    </div>
+  `;
+  const np = document.getElementById('numPlayers');
+  const renderNames = ()=>{
+    const n = Math.max(3, Math.min(8, parseInt(np.value)||3));
+    np.value = n;
+    let html = '';
+    for(let i=0;i<n;i++){
+      const val = state.players[i] || ('Jugador '+(i+1));
+      html += `<label>NOMBRE ${i+1}</label><input type="text" class="pname" value="${val}">`;
+    }
+    document.getElementById('nameFields').innerHTML = html;
+  };
+  np.addEventListener('input', renderNames);
+  renderNames();
+}
+
+function goRoundSelect(){
+  const names = Array.from(document.querySelectorAll('.pname')).map(i=>i.value.trim() || 'Jugador');
+  state.players = names;
+  renderRoundSelect();
+}
+
+/* ---------------------------------------------------------
+   PANTALLA 1 — SELECCIÓN DE RONDA (solo la ve el anfitrión)
+--------------------------------------------------------- */
+function renderRoundSelect(){
+  const items = ROUNDS.map(r=>{
+    const done = state.playedRounds.includes(r.id);
+    return `<div class="roundcard ${done?'done':''}" ${done?'':`onclick="startRound(${r.id})"`}>
+      <div>
+        <span class="tag">${r.categoria}</span><br>
+        <span class="meta">${done ? 'Ya jugada' : 'Lista para jugar'}</span>
+      </div>
+      <div style="font-family:'Courier New',monospace;">Ronda ${r.id}</div>
+    </div>`;
+  }).join('');
+
+  stage.innerHTML = `
+    <h2>2 · Elegir ronda</h2>
+    <p style="font-family:'Courier New',monospace;font-size:0.78rem;color:var(--ink-soft)">
+      Solo quien reparte el dispositivo debería mirar esta pantalla.
+    </p>
+    <div class="roundlist">${items}</div>
+    <div class="btnbar">
+      <button class="secondary" onclick="renderSetup()">← Cambiar jugadores</button>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   PANTALLA 2 — INICIO DE RONDA: asignación secreta
+--------------------------------------------------------- */
+function startRound(id){
+  state.currentRound = ROUNDS.find(r=>r.id===id);
+  state.impostorIndex = Math.floor(Math.random()*state.players.length);
+  state.passIndex = 0;
+  state.votes = {};
+  renderPass();
+}
+
+function renderPass(){
+  const i = state.passIndex;
+  const total = state.players.length;
+  if(i >= total){ renderDiscussion(); return; }
+  const name = state.players[i];
+  stage.innerHTML = `
+    <div class="passcard">
+      <div class="seal">TOP<br>SECRET</div>
+      <p style="font-family:'Courier New',monospace;font-size:0.78rem;">ENTREGAR EL DISPOSITIVO A</p>
+      <div class="name">${name}</div>
+      <p>Nadie más debe mirar la pantalla.</p>
+      <div class="btnbar" style="justify-content:center;">
+        <button class="stamp" onclick="revealRole()">Ver mi expediente</button>
+      </div>
+    </div>
+  `;
+}
+
+function revealRole(){
+  const r = state.currentRound;
+  const isImpostor = state.passIndex === state.impostorIndex;
+  let body = '';
+
+  if(!isImpostor){
+    body = `
+      <div class="stampmark">JUGADOR</div>
+      <h3>${r.main}</h3>
+      <div class="sub">${r.categoria}</div>
+      <p>${r.mainInfo}</p>
+      <p style="background:rgba(154,47,34,0.08);border-left:3px solid var(--stamp);padding:8px 10px;font-size:0.92rem;"><strong>Ejemplo:</strong> ${r.caso}</p>
+      <p style="font-family:'Courier New',monospace;font-size:0.75rem;color:var(--ink-soft)">Pistas posibles (no las leas literalmente, inspírate):</p>
+      <ul class="cluelist">${r.mainClues.map(c=>`<li>${c}</li>`).join('')}</ul>
+      <div class="rule">REGLA: nunca digas el nombre del concepto ni des la definición textual.</div>
+    `;
+  } else if(r.impostorType === 'categoria'){
+    body = `
+      <div class="stampmark">IMPOSTOR</div>
+      <h3>¿?</h3>
+      <div class="sub">Solo conoces la categoría</div>
+      <p>Categoría general: <strong>${r.categoria}</strong></p>
+      <p>No sabes cuál es el concepto exacto de tus compañeros. Escucha con atención sus pistas e improvisa algo creíble dentro de esa categoría, sin comprometerte demasiado rápido.</p>
+      <div class="rule">REGLA: intenta pasar desapercibido y descubrir el concepto real.</div>
+    `;
+  } else if(r.impostorType === 'pista'){
+    body = `
+      <div class="stampmark">IMPOSTOR</div>
+      <h3>¿?</h3>
+      <div class="sub">Categoría: ${r.categoria}</div>
+      <p><strong>Pista limitada:</strong> ${r.impostorHint}</p>
+      <p>Usa esta pista para improvisar una intervención creíble sin revelar que no conoces el concepto exacto.</p>
+      <div class="rule">REGLA: intenta pasar desapercibido y descubrir el concepto real.</div>
+    `;
+  } else if(r.impostorType === 'concepto-limitado'){
+    body = `
+      <div class="stampmark">IMPOSTOR</div>
+      <h3>¿?</h3>
+      <div class="sub">Categoría: ${r.categoria}</div>
+      <p>No conoces el nombre ni la definición de tu concepto. Solo tienes este caso real:</p>
+      <p style="background:rgba(154,47,34,0.08);border-left:3px solid var(--stamp);padding:8px 10px;font-size:0.92rem;"><strong>Caso:</strong> ${r.casoImpostor}</p>
+      <p>Con base en ese caso, deduce qué característica podría tener tu concepto y da una pista creíble. Escucha bien a los demás: te puede ayudar a ubicar en qué se parecen y en qué no.</p>
+      <div class="rule">REGLA: intenta pasar desapercibido y descubrir el concepto real del grupo.</div>
+    `;
+  } else {
+    body = `
+      <div class="stampmark">IMPOSTOR</div>
+      <h3>${r.impostorConcept}</h3>
+      <div class="sub">Tu concepto real (diferente al del grupo)</div>
+      <p>${r.impostorInfo}</p>
+      <p style="background:rgba(154,47,34,0.08);border-left:3px solid var(--stamp);padding:8px 10px;font-size:0.92rem;"><strong>Ejemplo:</strong> ${r.casoImpostor}</p>
+      <p>El resto del grupo tiene un concepto parecido pero distinto. Da pistas de <em>tu</em> concepto que también podrían aplicar al de ellos, para camuflarte.</p>
+      <div class="rule">REGLA: nunca digas el nombre de tu concepto.</div>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="rolecard">${body}</div>
+    <div class="btnbar">
+      <button class="stamp" onclick="nextPass()">Ocultar y pasar dispositivo →</button>
+    </div>
+  `;
+}
+
+function nextPass(){
+  state.passIndex++;
+  renderPass();
+}
+
+/* ---------------------------------------------------------
+   PANTALLA 3 — DISCUSIÓN CON TEMPORIZADOR
+--------------------------------------------------------- */
+function renderDiscussion(){
+  clearInterval(state.timerHandle);
+  state.timerSeconds = 180;
+  stage.innerHTML = `
+    <h2>3 · Ronda de pistas</h2>
+    <p>Por turnos, cada jugador da <strong>una</strong> pista, característica o ejemplo relacionado con su concepto, sin nombrarlo. Luego discutan libremente.</p>
+    <div class="timerwrap">
+      <div class="timer mono" id="timerDisplay">03:00</div>
+      <div class="btnbar" style="justify-content:center;">
+        <button id="timerToggle" class="stamp" onclick="toggleTimer()">Iniciar</button>
+        <button class="secondary" onclick="renderVote()">Pasar a votación →</button>
+      </div>
+    </div>
+  `;
+  updateTimerDisplay();
+}
+
+let timerRunning = false;
+function toggleTimer(){
+  timerRunning = !timerRunning;
+  document.getElementById('timerToggle').textContent = timerRunning ? 'Pausar' : 'Reanudar';
+  if(timerRunning){
+    state.timerHandle = setInterval(()=>{
+      if(state.timerSeconds > 0){
+        state.timerSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(state.timerHandle);
+      }
+    },1000);
+  } else {
+    clearInterval(state.timerHandle);
+  }
+}
+function updateTimerDisplay(){
+  const m = Math.floor(state.timerSeconds/60).toString().padStart(2,'0');
+  const s = (state.timerSeconds%60).toString().padStart(2,'0');
+  const el = document.getElementById('timerDisplay');
+  if(el) el.textContent = `${m}:${s}`;
+}
+
+/* ---------------------------------------------------------
+   PANTALLA 4 — VOTACIÓN
+--------------------------------------------------------- */
+function renderVote(){
+  clearInterval(state.timerHandle);
+  const buttons = state.players.map((name,idx)=>`
+    <div class="votebtn">
+      <span>${name}</span>
+      <div>
+        <strong>${state.votes[idx]||0}</strong>
+        <button class="secondary" style="padding:4px 10px;margin-left:8px;" onclick="addVote(${idx})">+1 voto</button>
+      </div>
+    </div>
+  `).join('');
+  stage.innerHTML = `
+    <h2>4 · Votación</h2>
+    <p>Discutan en voz alta y luego registren, uno por uno, a quién señala cada jugador como el impostor.</p>
+    <div class="votegrid">${buttons}</div>
+    <div class="btnbar">
+      <button class="stamp" onclick="renderReveal()">Revelar resultado →</button>
+    </div>
+  `;
+}
+function addVote(idx){
+  state.votes[idx] = (state.votes[idx]||0)+1;
+  renderVote();
+}
+
+/* ---------------------------------------------------------
+   PANTALLA 5 — REVELACIÓN Y DEBRIEF
+--------------------------------------------------------- */
+function renderReveal(){
+  const r = state.currentRound;
+  const impName = state.players[state.impostorIndex];
+  let votedIdx = null, max = -1;
+  Object.entries(state.votes).forEach(([idx,v])=>{ if(v>max){max=v; votedIdx=idx;} });
+  const votedName = votedIdx!==null ? state.players[votedIdx] : '(sin votos registrados)';
+  const acertaron = (votedIdx !== null && parseInt(votedIdx) === state.impostorIndex);
+
+  const impostorConceptLabel = r.impostorType==='concepto' ? r.impostorConcept
+                              : r.impostorType==='concepto-limitado' ? `${r.impostorConcept} (pero solo vio el caso, sin la definición)`
+                              : r.impostorType==='pista' ? `(solo tenía una pista sobre "${r.categoria}")`
+                              : `(solo conocía la categoría "${r.categoria}")`;
+
+  stage.innerHTML = `
+    <h2>5 · Revelación</h2>
+    <div class="revealbox">
+      <h4>Concepto principal</h4>
+      <p><strong>${r.main}</strong> — ${r.caso}</p>
+    </div>
+    <div class="revealbox">
+      <h4>El impostor era</h4>
+      <p><strong>${impName}</strong> — con: ${impostorConceptLabel}${r.casoImpostor ? ' — '+r.casoImpostor : ''}</p>
+    </div>
+    <div class="revealbox">
+      <h4>El grupo votó por</h4>
+      <p>${votedName} ${votedIdx!==null ? (acertaron ? '✅ ¡acertaron!' : '❌ no era' ) : ''}</p>
+    </div>
+    <div class="revealbox">
+      <h4>Rasgo que más distingue ambos conceptos</h4>
+      <p>${r.distinguishing}</p>
+    </div>
+    <div class="revealbox">
+      <h4>Cierre conceptual</h4>
+      <p>${r.debrief}</p>
+    </div>
+    <div class="revealbox">
+      <h4>Para discutir en grupo</h4>
+      <ul class="tight">
+        <li>¿Qué pistas fueron técnicamente correctas y cuáles no?</li>
+        <li>¿Qué característica (madurez, garantía, propiedad, costo, proveedor...) fue la clave para diferenciar?</li>
+        <li>¿En qué situación empresarial real usarían cada una de las dos fuentes?</li>
+      </ul>
+    </div>
+    <div class="btnbar">
+      <button class="stamp" onclick="finishRound()">Siguiente ronda →</button>
+    </div>
+  `;
+}
+
+function finishRound(){
+  if(!state.playedRounds.includes(state.currentRound.id)){
+    state.playedRounds.push(state.currentRound.id);
+  }
+  renderRoundSelect();
+}
+
+/* INICIO */
+renderSetup();
+</script>
+</body>
+</html>
